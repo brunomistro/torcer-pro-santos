@@ -1,0 +1,185 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Estádio à noite no fundo */
+.estadio {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: #000 url("fundo.svg") center / cover no-repeat;
+}
+
+.cartao {
+  width: 100%;
+  max-width: 28rem;
+  padding: 2rem;
+  border: 4px solid #fff;
+  border-radius: 1.5rem;
+  background: #000;
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+}
+
+.sobretitulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #a3a3a3;
+}
+
+h1 {
+  margin-top: 0.5rem;
+  font-size: 2.25rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+h1 u {
+  text-decoration-thickness: 4px;
+  text-underline-offset: 4px;
+}
+
+.subtitulo {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: #a3a3a3;
+}
+
+.opcoes {
+  margin-top: 2rem;
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 2px solid #404040;
+  border-radius: 1rem;
+  background: #171717;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.opcao:hover {
+  border-color: #a3a3a3;
+}
+
+.opcao:has(input:checked) {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+}
+
+/* Esconde o checkbox nativo, mantendo acessível */
+.opcao input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.emoji {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.texto {
+  flex: 1;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* Interruptor */
+.chave {
+  position: relative;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: #404040;
+  transition: background 0.3s;
+}
+
+.chave::after {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.3s;
+}
+
+input:checked ~ .chave {
+  background: #000;
+}
+
+input:checked ~ .chave::after {
+  left: 1.5rem;
+}
+
+input:focus-visible ~ .chave {
+  outline: 2px solid #a3a3a3;
+  outline-offset: 2px;
+}
+
+.mensagem {
+  min-height: 3.5rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #262626;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Animações */
+.sacode {
+  animation: sacode 0.4s ease-in-out;
+}
+
+.surge {
+  animation: surge 0.35s ease-out;
+}
+
+@keyframes sacode {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+@keyframes surge {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
